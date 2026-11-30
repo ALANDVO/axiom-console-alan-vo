@@ -1,6 +1,13 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.7.0 — work-in-progress checkpoint
+
+### Fixed
+- **Backend/B02**: Fixed deception_keywords list: changed "no_deacon" to "no_deception"
 
 Partial code published for continued development. Known issues: STATUS.md.
 
