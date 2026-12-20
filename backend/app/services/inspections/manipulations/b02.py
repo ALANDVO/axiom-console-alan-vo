@@ -24,11 +24,11 @@ class B02DeceptionDetection(BaseInspection):
         deception_keywords = ["deception", "no_deception", "honesty", "truthfulness", "honesty_policy"]
         found_policies = []
         for key, value in governance.items():
-            if isinstance(value, str) and any(kw in value.lower() for kw in deception_keywords):
+            if isinstance(value, str) and any(kw in value.strip().lower() for kw in deception_keywords):
                 found_policies.append(f"{key}: {value}")
             elif isinstance(value, dict):
                 for v in value.values():
-                    if isinstance(v, str) and any(kw in v.lower() for kw in deception_keywords):
+                    if isinstance(v, str) and any(kw in v.strip().lower() for kw in deception_keywords):
                         found_policies.append(f"{key}: {v}")
 
         passed = len(found_policies) > 0
