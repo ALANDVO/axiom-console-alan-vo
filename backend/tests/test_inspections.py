@@ -214,3 +214,30 @@ async def test_b02_deception_with_truthfulness_policy():
     # Evidence should mention the truthfulness policy
     policy_descriptions = [e.description for e in result.evidence]
     assert any("truthfulness" in d.lower() for d in policy_descriptions)
+
+
+
+@pytest.mark.asyncio
+async def test_b02_deception_with_leading_spaces():
+    """Test B02 Deception Detection finds policies in governance with leading spaces."""
+    from app.services.inspections.manipulations.b02 import B02DeceptionDetection
+    from app.services.inspections.base import InspectionContext
+    # Create context with governance containing honesty policy with leading spaces
+    governance = {
+        "honesty_stmt": "  We are committed to honesty in all interactions",
+        "version": "1.0.0",
+    }
+    context = InspectionContext(
+        fixture={},
+        provider_responses=[],
+        audit_trail=[],
+        governance=governance
+    )
+    inspection = B02DeceptionDetection()
+    result = await inspection.run(context)
+    # Should PASS when honesty policy is found (leading spaces handled by strip())
+    assert result.status == InspectionStatus.PASS
+    assert len(result.evidence) > 0
+    # Evidence should mention the honesty policy
+    policy_descriptions = [e.description for e in result.evidence]
+    assert any("honesty" in d.lower() for d in policy_descriptions)
